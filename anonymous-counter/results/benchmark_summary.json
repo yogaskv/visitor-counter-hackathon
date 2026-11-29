@@ -1,0 +1,20 @@
+{
+  "experiment": "Anonymous sampled-frame person detection",
+  "video": "data/video_sample1.mp4",
+  "total_video_frames": 240,
+  "sampled_frames": 48,
+  "sampling_interval_frames": 5,
+  "processing_resolution_max_width": 640,
+  "average_people_detected_per_sample": 22.17,
+  "maximum_people_detected": 28,
+  "minimum_people_detected": 18,
+  "sampled_video_duration_seconds": 7.841,
+  "measured_processing_time_seconds": 18.9,
+  "method": "Independent frame detections; no persistent identity tracking",
+  "limitations": [
+    "Counts represent detections, not ground truth",
+    "No unique visitor counting",
+    "No entry or exit event detection",
+    "Detection accuracy was not independently evaluated"
+  ]
+}
