@@ -136,4 +136,16 @@ vcount/store.py         database, events.jsonl, events.log and crops
 - `w600k_mbf.onnx` (InsightFace `buffalo_s`): InsightFace's pretrained models are available for **non-commercial research purposes only**. See https://github.com/deepinsight/insightface#license.
 - `yolov8n-face.onnx`: YOLOv8-face by derronqi (https://github.com/derronqi/yolov8-face), GPL-3.0, built on Ultralytics YOLOv8 (AGPL-3.0). The ONNX export comes from https://github.com/hpc203/yolov8-face-landmarks-opencv-dnn.
 
+## Project Demonstration
+
+A video demonstration of the optimized face-based visitor counter, including pipeline execution, sample outputs, and performance scorecard.
+
+**Loom Video:** https://www.loom.com/share/81536233fed8481a90702b1e35fd0820
+
+## Hardware Used
+
+- CPU: AMD Ryzen 3 7320U (4 cores, 8 threads)
+- GPU: AMD Radeon Graphics
+- RAM: 8 GB
+
 This project is a part of a hackathon run by https://katomaran.com
