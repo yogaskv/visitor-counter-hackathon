@@ -1,20 +1,40 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 .venv/
+venv/
+
+# Local models
 models/
+*.onnx
+*.pt
+
+# Test videos and media
 data/
-out*/
-batch-results/
-*.db
-*.sqlite
-*.sqlite3
 *.mp4
 *.avi
 *.mov
 *.jpg
 *.jpeg
 *.png
-*.onnx
+
+# Runtime output
+out*/
+batch-results/
+*.db
+*.sqlite
+*.sqlite3
+metrics.json
+events.jsonl
+events.log
+
+# Experimental archives
+archive-*/
+
+# Environment / secrets
 .env
 .env.*
+
+# Old documentation backups
 RESULTS-backup.md

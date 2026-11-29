@@ -1,76 +1,197 @@
-﻿# Visitor Counter - Benchmark Results
+﻿# \# Visitor Counter — Validation Results
 
-## Original Baseline
+#
 
-- Date: 28 November 2026
-- Version: Original unmodified project
-- Test video: record_20250620_190324.mp4
-- Video frames: 1502
-- Video duration: 60.0 seconds
-- Video FPS: 25.03
-- Frames processed: 1502
-- Unique visitors: 3
-- Events: 6
+# \## Project
 
-## Performance
+#
 
-| Metric | Original Baseline |
-|---|---:|
-| Processing FPS | 6.08 |
-| Real-time factor | 0.24x |
-| First tenth FPS | 6.52 |
-| Last tenth FPS | 5.46 |
-| FPS decline | 16% |
-| Latency p50 | 9510.9 ms |
-| Latency p95 | 10031.7 ms |
-| Worst latency | 10269.5 ms |
-| End-to-end wall time | 248.89 seconds |
-| CPU-seconds | 906.2 |
-| Average busy cores | 3.64 |
-| Average machine CPU load | 45.5% |
-| Peak RAM | 866 MB |
-| RAM growth | -11.0 MB |
+# CPU-based face visitor counter using YOLOv8n-face detection, face tracking, ArcFace embeddings, SQLite persistence and event logging.
 
-## Output Consistency
+#
 
-- Evaluator output check: PASS
-- Events: 6
-- Unique visitors: 3
-- Faces database rows: 3
-- Every entry has an exit: PASS
-- Every event has a crop: PASS
-- Every event has a database row: PASS
-- Every event has a log line: PASS
+# Validation performed using the video `record\_20250620\_190324.mp4`.
 
-## Baseline Artifacts
+#
 
-- Scorecard: out-baseline/scorecard.json
-- Metrics: out-baseline/metrics.json
-- Database: out-baseline/visitors.db
-- Events JSONL: out-baseline/events.jsonl
-- Event log: out-baseline/events.log
-- Entry/exit crops: out-baseline/logs/
-- Baseline comparison file: baseline.json
+# \## Original Baseline
 
-## Notes
+#
 
-This is the original baseline measured before optimization.
-No pipeline configuration or source code changes were made for this baseline run.
-Output consistency passed, but this is not a ground-truth recognition accuracy measurement.
+# | Metric | Baseline |
 
-## Optimization 1 - Reuse ONNX Detector Session
+# |---|---:|
 
-- Change: Created the detector ONNX Runtime session once during initialization and reused it for inference.
-- Baseline FPS: 6.08
-- Optimized FPS: 11.07
-- Speed improvement: +82.1%
-- Baseline CPU seconds: 906.2
-- Optimized CPU seconds: 607.0
-- Baseline memory: 866 MB
-- Optimized memory: 875 MB
-- Visitors detected: 3 in both runs
-- Events: 6 in both runs
-- Output consistency: PASS in both runs
-- Optimized output folder: out-opt1
+# | Frames | 1502 |
 
-The detector session reuse optimization improved throughput while maintaining output consistency on the tested video.
+# | Duration | 60 seconds |
+
+# | Visitors | 3 |
+
+# | Events | 6 |
+
+# | Processing FPS | 6.08 |
+
+# | Real-time factor | 0.24x |
+
+# | CPU-seconds | 906.2 |
+
+# | Peak RAM | 866 MB |
+
+#
+
+# \## Optimized Validation — Stage 9
+
+#
+
+# A clean run using the optimized pipeline was compared against the original baseline.
+
+#
+
+# | Metric | Result |
+
+# |---|---:|
+
+# | Frames | 1502 |
+
+# | Visitors | 3 |
+
+# | Events | 6 |
+
+# | Processing FPS | 11.75 |
+
+# | Speedup vs baseline | 1.93x |
+
+# | Latency p50 | 4348.1 ms |
+
+# | Latency p95 | 5651.8 ms |
+
+# | Worst latency | 5952.5 ms |
+
+# | CPU-seconds | 567.6 |
+
+# | Average busy cores | 4.41 |
+
+# | Peak RAM | 863 MB |
+
+# | Memory growth | +0.1 MB |
+
+#
+
+# \### Event comparison
+
+#
+
+# \- Baseline event matches: 6/6
+
+# \- Entry/exit consistency: PASS
+
+# \- Event crops: PASS
+
+# \- SQLite records: PASS
+
+# \- Event log records: PASS
+
+#
+
+# The optimized run preserved the six baseline events within the evaluator's matching tolerance of 0.25 seconds.
+
+#
+
+# \## Repeated Stability Validation — Stage 10
+
+#
+
+# The source video was repeated twice during one run to test sustained operation.
+
+#
+
+# | Metric | Result |
+
+# |---|---:|
+
+# | Total frames | 3004 |
+
+# | Video duration | 120 seconds |
+
+# | Processing FPS | 12.37 |
+
+# | Real-time factor | 0.49x |
+
+# | Unique visitors | 3 |
+
+# | Events | 12 |
+
+# | Average busy cores | 4.46 |
+
+# | Peak RAM | 869 MB |
+
+# | Memory growth | +0.6 MB |
+
+# | Memory growth per minute | +0.23 MB/min |
+
+#
+
+# \### Stability checks
+
+#
+
+# \- Entries and exits consistent: PASS
+
+# \- Event crops verified: PASS
+
+# \- SQLite records verified: PASS
+
+# \- Event log records verified: PASS
+
+# \- Output integrity: PASS
+
+#
+
+# The repeated run completed without observed output inconsistencies or significant memory growth during the 120-second test.
+
+#
+
+# \## Crash Recovery Validation — Stage 8
+
+#
+
+# A process was interrupted after database activity and subsequently rerun into the same output directory.
+
+#
+
+# \- Recovery test completed: PASS
+
+# \- Event crops verified: PASS
+
+# \- Database records verified: PASS
+
+# \- Log records verified: PASS
+
+#
+
+# The recovery test produced a duplicate entry in the combined event output when replaying into the same output directory. Therefore, crash recovery and output integrity passed, but replay deduplication is not established by this test.
+
+#
+
+# \## Conclusions
+
+#
+
+# \- The optimized pipeline processed the validation video at approximately 1.93x the original baseline throughput.
+
+# \- All six baseline events matched during the clean Stage 9 comparison.
+
+# \- The 120-second repeated test completed with consistent event, database and crop outputs.
+
+# \- Memory growth was low during the repeated test.
+
+# \- Validation demonstrates output consistency and repeat-run stability on the tested footage. It does not establish ground-truth face-recognition accuracy.
+
+#
+
+# \## Test Artifacts
+
+#
+
+# Validation scorecards and runtime outputs are retained locally in the respective `out-stage-\*` directories. These generated artifacts are not intended to be committed to the source repository.
